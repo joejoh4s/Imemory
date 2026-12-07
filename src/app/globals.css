@@ -1,0 +1,322 @@
+/* ============================================================
+   Imemory — Global Styles
+   Tailwind CSS v4  ·  Dark / Light Theme via next-themes
+   ============================================================ */
+
+/* ─── Imports (must be first) ─────────────────────────────── */
+@import "tailwindcss";
+@import '../styles/animations.css';
+
+/* ─── next-themes uses .dark class → tell Tailwind about it ─ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Google Fonts injected by next/font in layout.tsx ─────── */
+/* CSS vars --font-inter and --font-outfit are available       */
+
+/* ============================================================
+   DESIGN TOKENS — raw values
+   :root  = light mode
+   .dark  = dark mode
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-hue: 248;
+  --brand-primary: oklch(0.58 0.22 var(--brand-hue));      /* #6c63ff equiv */
+  --brand-secondary: oklch(0.65 0.24 308);                  /* purple */
+  --brand-accent: oklch(0.72 0.18 var(--brand-hue));       /* lighter primary */
+
+  /* Backgrounds */
+  --bg-base:     oklch(0.98 0.004 var(--brand-hue));
+  --bg-elevated: oklch(0.96 0.006 var(--brand-hue));
+  --bg-card:     oklch(1 0 0);
+  --bg-card-hover: oklch(0.97 0.008 var(--brand-hue));
+  --bg-input:    oklch(0.96 0.006 var(--brand-hue));
+  --bg-overlay:  oklch(0 0 0 / 0.45);
+
+  /* Surfaces */
+  --surface:          oklch(0.99 0.002 var(--brand-hue));
+  --surface-elevated: oklch(1 0 0);
+
+  /* Text */
+  --text-primary:   oklch(0.18 0.02 var(--brand-hue));
+  --text-secondary: oklch(0.42 0.04 var(--brand-hue));
+  --text-muted:     oklch(0.62 0.03 var(--brand-hue));
+  --text-inverse:   oklch(0.98 0.004 var(--brand-hue));
+
+  /* Borders */
+  --border:       oklch(0.88 0.01 var(--brand-hue));
+  --border-hover: oklch(0.78 0.02 var(--brand-hue));
+  --border-focus: var(--brand-primary);
+
+  /* Semantic */
+  --color-success: oklch(0.64 0.19 142);
+  --color-warning: oklch(0.73 0.18 58);
+  --color-error:   oklch(0.60 0.22 27);
+  --color-info:    oklch(0.59 0.18 231);
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.10);
+  --shadow-md:  0 4px 6px oklch(0 0 0 / 0.08), 0 2px 4px oklch(0 0 0 / 0.06);
+  --shadow-lg:  0 10px 15px oklch(0 0 0 / 0.10), 0 4px 6px oklch(0 0 0 / 0.06);
+  --shadow-glow: 0 0 24px oklch(0.58 0.22 var(--brand-hue) / 0.28);
+
+  /* Layout */
+  --content-max-width: 640px;
+  --sidebar-width: 240px;
+  --bottom-nav-height: 64px;
+
+  /* Radius */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ─── Dark Theme ─────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+
+  /* Backgrounds — deep space palette */
+  --bg-base:     oklch(0.11 0.02 var(--brand-hue));
+  --bg-elevated: oklch(0.14 0.025 var(--brand-hue));
+  --bg-card:     oklch(0.16 0.025 var(--brand-hue));
+  --bg-card-hover: oklch(0.19 0.028 var(--brand-hue));
+  --bg-input:    oklch(0.17 0.026 var(--brand-hue));
+  --bg-overlay:  oklch(0 0 0 / 0.70);
+
+  /* Surfaces */
+  --surface:          oklch(0.14 0.025 var(--brand-hue));
+  --surface-elevated: oklch(0.18 0.03 var(--brand-hue));
+
+  /* Text */
+  --text-primary:   oklch(0.94 0.012 var(--brand-hue));
+  --text-secondary: oklch(0.72 0.025 var(--brand-hue));
+  --text-muted:     oklch(0.52 0.018 var(--brand-hue));
+  --text-inverse:   oklch(0.11 0.02 var(--brand-hue));
+
+  /* Borders */
+  --border:       oklch(1 0 0 / 0.10);
+  --border-hover: oklch(1 0 0 / 0.18);
+  --border-focus: var(--brand-primary);
+
+  /* Shadows — more prominent in dark */
+  --shadow-sm:  0 1px 2px oklch(0 0 0 / 0.30);
+  --shadow-md:  0 4px 6px oklch(0 0 0 / 0.40);
+  --shadow-lg:  0 10px 15px oklch(0 0 0 / 0.50);
+  --shadow-glow: 0 0 32px oklch(0.58 0.22 var(--brand-hue) / 0.35);
+}
+
+/* ============================================================
+   @theme inline — bridge CSS vars → Tailwind utilities
+   "inline" is REQUIRED for runtime-switched values (dark mode)
+   ============================================================ */
+@theme inline {
+  /* ── Brand ─────────────────────────────────────────────── */
+  --color-primary:   var(--brand-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-accent:    var(--brand-accent);
+
+  /* ── shadcn/ui CSS variable aliases ────────────────────── */
+  /* shadcn components reference these names internally       */
+  --color-background:        var(--bg-base);
+  --color-foreground:        var(--text-primary);
+  --color-card:              var(--bg-card);
+  --color-card-foreground:   var(--text-primary);
+  --color-popover:           var(--surface-elevated);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted:             var(--bg-elevated);
+  --color-muted-foreground:  var(--text-muted);
+  --color-destructive:       var(--color-error);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-input:             var(--bg-input);
+  --color-ring:              var(--brand-primary);
+
+  /* ── Our semantic backgrounds ───────────────────────────── */
+  --color-bg-base:       var(--bg-base);
+  --color-bg-elevated:   var(--bg-elevated);
+  --color-bg-card:       var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-input:      var(--bg-input);
+  --color-bg-overlay:    var(--bg-overlay);
+
+  /* ── Surfaces ────────────────────────────────────────────── */
+  --color-surface:          var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  /* ── Text ───────────────────────────────────────────────── */
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-inverse:   var(--text-inverse);
+
+  /* ── Borders ─────────────────────────────────────────────── */
+  --color-border:       var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-focus: var(--border-focus);
+
+  /* ── Semantic status ─────────────────────────────────────── */
+  --color-success: oklch(0.64 0.19 142);
+  --color-warning: oklch(0.73 0.18 58);
+  --color-error:   oklch(0.60 0.22 27);
+  --color-info:    oklch(0.59 0.18 231);
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-sans:    var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  --font-display: var(--font-outfit, var(--font-inter), ui-sans-serif, sans-serif);
+  --font-mono:    'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* ── Radius (shadcn uses --radius) ─────────────────────── */
+  --radius:      8px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Ease curves ─────────────────────────────────────────── */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ============================================================
+   GLOBAL BASE STYLES
+   In the base layer, so a utility class on the element wins (an unlayered rule here would beat
+   every utility: links stayed brand-coloured despite text-*, buttons ignored text-sm).
+   ============================================================ */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    height: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* ─── Typography defaults ─── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  p { line-height: 1.6; }
+
+  a {
+    color: var(--brand-primary);
+    text-decoration: none;
+  }
+
+  a:hover { text-decoration: underline; }
+
+  /* ─── Form resets ─── */
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  input, textarea {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input:focus, textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px oklch(0.58 0.22 248 / 0.15);
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+  }
+
+  /* ─── Selection ─── */
+  ::selection {
+    background: oklch(0.58 0.22 248 / 0.25);
+    color: var(--text-primary);
+  }
+}
+
+/* ============================================================
+   UTILITY HELPERS (used via @apply or directly)
+   ============================================================ */
+
+@utility gradient-text {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility glass-card {
+  background: oklch(1 0 0 / 0.06);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 0.10);
+}
+
+.dark .glass-card {
+  background: oklch(1 0 0 / 0.06);
+}
+
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--bg-card-hover) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-lg);
+}
+
+/* ─── Shadows as utilities ─── */
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ─── Gradient backgrounds ─── */
+@utility bg-gradient-brand {
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+}
