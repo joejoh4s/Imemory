@@ -1,0 +1,61 @@
+/* Responsive breakpoints */
+
+/* Mobile first — styles above are for ≥ 0px */
+
+/* Small — ≥ 480px */
+@media (min-width: 480px) {
+  :root {
+    /* Slightly larger base font on wider mobiles */
+  }
+}
+
+/* Medium — ≥ 768px (tablet) */
+@media (min-width: 768px) {
+  :root {
+    --content-max-width: 680px;
+  }
+}
+
+/* Large — ≥ 1024px (desktop sidebar visible) */
+@media (min-width: 1024px) {
+  :root {
+    --content-max-width: 600px;
+  }
+
+  /* Hide bottom nav on desktop */
+  .bottom-nav-only {
+    display: none;
+  }
+
+  /* Show sidebar on desktop */
+  .sidebar-desktop {
+    display: flex;
+  }
+}
+
+/* XL — ≥ 1280px */
+@media (min-width: 1280px) {
+  :root {
+    --sidebar-width: 280px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: rgba(255, 255, 255, 0.3);
+    --color-text-secondary: #d0d0e8;
+  }
+}
