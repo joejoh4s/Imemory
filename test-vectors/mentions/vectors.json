@@ -1,0 +1,195 @@
+{
+  "references": [
+    {
+      "name": "nostr npub",
+      "content": "hello nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "nostr nprofile with a relay",
+      "content": "nostr:nprofile1qythwumn8ghj7un9d3shjtn90psk6urvv5hxxmmdqqsqzg69v7y6hn00qy352euf40x77qfrg4ncn27dauqjx3t83x4ummcgtzas5",
+      "pubkeys": [
+        "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      ]
+    },
+    {
+      "name": "at npub",
+      "content": "@npub1424242424242424242424242424242424242424242424242424qamrcaj hi",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "bare npub",
+      "content": "npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "at nostr",
+      "content": "@nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "upper case",
+      "content": "NOSTR:NPUB1424242424242424242424242424242424242424242424242424QAMRCAJ",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "mixed case",
+      "content": "nostr:npub1424242424242424242424242424242424242424242424242424Qamrcaj",
+      "pubkeys": []
+    },
+    {
+      "name": "bad checksum",
+      "content": "nostr:npub1424242424242424242424242424242424242424242424242424qamrcaq",
+      "pubkeys": []
+    },
+    {
+      "name": "letter before",
+      "content": "xnostr:npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": []
+    },
+    {
+      "name": "in a URL",
+      "content": "https://example.com/npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": []
+    },
+    {
+      "name": "e-mail like",
+      "content": "a@npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": []
+    },
+    {
+      "name": "colon before a bare npub",
+      "content": "x:npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": []
+    },
+    {
+      "name": "hash before",
+      "content": "#nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": []
+    },
+    {
+      "name": "letter after",
+      "content": "nostr:npub1424242424242424242424242424242424242424242424242424qamrcajb",
+      "pubkeys": []
+    },
+    {
+      "name": "digit after",
+      "content": "nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj1",
+      "pubkeys": []
+    },
+    {
+      "name": "underscore after",
+      "content": "nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj_x",
+      "pubkeys": []
+    },
+    {
+      "name": "CJK around",
+      "content": "謝謝nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj的照片",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "emoji before",
+      "content": "🎉nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "punctuation around",
+      "content": "(nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj), and nostr:npub1hwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwasxw04hu.",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    {
+      "name": "lines",
+      "content": "line\nnostr:npub1hwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwasxw04hu\n",
+      "pubkeys": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    {
+      "name": "twice and another",
+      "content": "nostr:npub1424242424242424242424242424242424242424242424242424qamrcaj nostr:npub1hwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwasxw04hu @npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "pubkeys": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    {
+      "name": "secret key is no reference",
+      "content": "nostr:nsec1pyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyyszg5c4n",
+      "pubkeys": []
+    },
+    {
+      "name": "event references are none",
+      "content": "nostr:note1424242424242424242424242424242424242424242424242424qv3q9y6 nostr:nevent1qqsthwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwcy37jfs",
+      "pubkeys": []
+    },
+    {
+      "name": "a 31-byte npub",
+      "content": "nostr:npub1qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8qurswpc8quckmx97",
+      "pubkeys": []
+    },
+    {
+      "name": "longer than 1000 characters",
+      "content": "nostr:nprofile1q838wumn8ghj7un9d3shjtfs9eu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0qhx27rpd4cxcefwvdhk6q0zwaehxw309aex2mrp0yknztnc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7pwv4uxzmtsd3jjucm0d5q7yamnwvaz7tmjv4kxz7fdxgh8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0puzuetcv9khqmr99e3k7mgpufmhxue69uhhyetvv9uj6vew0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc9ejhsctdwpkx2tnrdaksrcnhwden5te0wfjkccte956zu7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8s7rc0pu8stn90psk6urvv5hxxmmdqqsqzg69v7y6hn00qy352euf40x77qfrg4ncn27dauqjx3t83x4ummc05snh7",
+      "pubkeys": []
+    },
+    {
+      "name": "none",
+      "content": "just words, #tags and a@b.c",
+      "pubkeys": []
+    }
+  ],
+  "secretKeys": [
+    {
+      "name": "a secret key",
+      "content": "my key nsec1pyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyyszg5c4n",
+      "secret": true
+    },
+    {
+      "name": "upper case",
+      "content": "NSEC1PYYSJZGFPYYSJZGFPYYSJZGFPYYSJZGFPYYSJZGFPYYSJZGFPYYSZG5C4N",
+      "secret": true
+    },
+    {
+      "name": "inside a word",
+      "content": "xnsec1pyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyyszg5c4nx",
+      "secret": true
+    },
+    {
+      "name": "bad checksum",
+      "content": "nsec1pyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyyszg5c4q",
+      "secret": true
+    },
+    {
+      "name": "mixed case",
+      "content": "NSEC1PYYSJzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyyszg5c4n",
+      "secret": false
+    },
+    {
+      "name": "too short",
+      "content": "nsec1pyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyysjzgfpyyszg5c4",
+      "secret": false
+    },
+    {
+      "name": "a public key",
+      "content": "npub1424242424242424242424242424242424242424242424242424qamrcaj",
+      "secret": false
+    }
+  ]
+}
